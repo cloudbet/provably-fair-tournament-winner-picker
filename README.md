@@ -184,6 +184,58 @@ own copy of its player list, so old results stay published and stay checkable fo
 
 ---
 
+## Running a raffle-ticket draw
+
+Some draws are raffles, not rank ranges: players earn tickets, and **each ticket is one
+chance**. A player with 200 tickets is twice as likely to win as a player with 100. When a
+player wins, **all their tickets leave the pool** before the next winner is drawn, so
+nobody wins twice.
+
+The steps are the same as above. Only the file and the commit command change.
+
+### The file
+
+A CSV (or JSON) with one row per player and two columns:
+
+```
+player,tickets
+abc***ghij#3f9a1c2e,412
+adr***#a07c5d91,38.6
+```
+
+- `player` is the nickname as the leaderboard shows it, then `#` and the last 8 characters
+  of the player's UUID, so two players with the same masked nickname still differ. Every
+  value must be unique. Never put full player UUIDs in this repo.
+- The leaderboard masks a nickname like this:
+  - 6 or more characters: characters 4-6 become `***` (`abcdefghij` → `abc***ghij`).
+  - 4 or 5 characters: the last 3 become `***` (`abcd` → `a***`).
+  - 1 to 3 characters: the first character, then `**` (`ab` → `a**`).
+  - No nickname: `****`.
+- `tickets` is the ticket count. Decimals are rounded down. Players with 0 tickets are
+  left out.
+- The file must already hold only eligible players: tier filters (for example Gold and
+  above) and abuse review happen before the file goes in the repo.
+
+### The commit command
+
+Replace Step 2's command with:
+
+```bash
+node select.js commit --entrants raffle-export.csv --tickets-field tickets --n 5 --ahead 20
+```
+
+`--tickets-field tickets` makes it a raffle-ticket draw. `--n` is the number of winners:
+`5` for a prize draw, `25` for the Grand Raffle.
+
+To cap how many tickets one player can hold, add `--max-tickets <n>`, for example
+`--max-tickets 1000`. Without it, there is no cap.
+
+COMMITMENT.md then lists every player with their tickets and ticket numbers, and RESULT.md
+shows, for each winner, the winning ticket and how many tickets were still in the pool.
+`node select.js verify` checks the ticket counts as well as the names.
+
+---
+
 ## Three rules
 
 1. **Announce before the block.** Steps 2 and 3 have to happen before that block is mined.
@@ -229,4 +281,4 @@ To check the maths itself at any time, with no internet and no files touched:
 node select.js selftest
 ```
 
-It runs 12 checks and prints `PASS`.
+It runs 18 checks and prints `PASS`.

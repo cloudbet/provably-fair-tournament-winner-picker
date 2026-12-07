@@ -106,6 +106,57 @@ function pickWinners(entrants, n, blockHashHex) {
   return { commitmentHex, blockHash: blockHashHex, seedHex: seed.toString('hex'), winners };
 }
 
+// --- Raffle-ticket draw: each ticket is one chance, one prize per entrant ---
+
+// randomInt builds its value from bytes as a JS number, so the pool must stay well inside 2^53.
+const MAX_TOTAL_TICKETS = 2 ** 48;
+
+function normalizeWeightedEntrants(entries) {
+  const ids = normalizeEntrants(entries.map((e) => e.id));
+  return entries.map((e, i) => {
+    if (/[\t\n]/.test(ids[i])) throw new Error(`Entrant ${JSON.stringify(ids[i])} contains a tab or newline`);
+    if (!Number.isSafeInteger(e.tickets) || e.tickets < 1) {
+      throw new Error(`Entrant ${ids[i]} has ${e.tickets} tickets -- must be a whole number of at least 1`);
+    }
+    return { id: ids[i], tickets: e.tickets };
+  });
+}
+
+function weightedCommitmentHash(entries) {
+  return sha256Hex(normalizeWeightedEntrants(entries).map((e) => e.id + '\t' + e.tickets).join('\n'));
+}
+
+function selectWeightedWinners(entries, n, nextBytes) {
+  if (n > entries.length) throw new Error('n cannot exceed number of entrants');
+  const pool = entries.slice();
+  let total = pool.reduce((sum, e) => sum + e.tickets, 0);
+  if (total > MAX_TOTAL_TICKETS) throw new Error(`${total} tickets is more than the supported ${MAX_TOTAL_TICKETS}`);
+  const draws = [];
+  for (let i = 0; i < n; i++) {
+    const r = randomInt(nextBytes, total);
+    let k = 0;
+    for (let upTo = pool[0].tickets; r >= upTo; upTo += pool[++k].tickets);
+    const [won] = pool.splice(k, 1);
+    draws.push({ id: won.id, tickets: won.tickets, ticket: r + 1, poolTickets: total });
+    total -= won.tickets;
+  }
+  return draws;
+}
+
+function pickWeightedWinners(entries, n, blockHashHex) {
+  const list = normalizeWeightedEntrants(entries);
+  const commitmentHex = weightedCommitmentHash(list);
+  const seed = deriveSeed(commitmentHex, blockHashHex);
+  const draws = selectWeightedWinners(list, n, createPRNG(seed));
+  return {
+    commitmentHex,
+    blockHash: blockHashHex,
+    seedHex: seed.toString('hex'),
+    winners: draws.map((d) => d.id),
+    draws,
+  };
+}
+
 // Internal spec §7 -- optional hardening: require an attacker to control a run of blocks.
 function combineBlockHashes(hashes) {
   return crypto.createHash('sha256').update(hashes.join('')).digest('hex');
@@ -575,14 +626,60 @@ function resolveEntrantSource(file, spec) {
     }
   }
 
+  // Raffle-ticket weighting: floor each count, apply the optional cap, drop entrants left with none.
+  let ticketsField = null;
+  const maxTickets = spec.maxTickets ?? null;
+  let dropped = 0;
+  if (spec.ticketsField) {
+    if (!objects) die(`--tickets-field needs named columns, and ${rel(file)} is a plain list of identifiers.`);
+    ticketsField = requireField(file, eligible.map((r) => r.item), spec.ticketsField, 'tickets');
+    for (const r of eligible) {
+      const raw = String(getField(r.item, ticketsField) ?? '').trim();
+      const value = Number(raw);
+      if (raw === '' || !Number.isFinite(value) || value < 0) {
+        die(`${rel(file)}: entrant ${r.id} has ${ticketsField} "${raw}" -- must be a number of 0 or more.`);
+      }
+      const floored = Math.floor(value);
+      if (!Number.isSafeInteger(floored)) die(`${rel(file)}: entrant ${r.id} has too many tickets (${raw}).`);
+      r.tickets = maxTickets === null ? floored : Math.min(floored, maxTickets);
+    }
+    const before = eligible.length;
+    eligible = eligible.filter((r) => r.tickets > 0);
+    dropped = before - eligible.length;
+    if (eligible.length === 0) die(`no entrant in ${rel(file)} has at least 1 ticket in ${ticketsField}`);
+  }
+
+  const ids = normalizeEntrants(eligible.map((r) => r.id));
   return {
     file,
     sha256,
     format,
-    spec: { idField, rankField, eligibility: { mode, from: from ?? null, to: to ?? null } },
+    spec: {
+      idField,
+      rankField,
+      eligibility: { mode, from: from ?? null, to: to ?? null },
+      ...(ticketsField ? { ticketsField, maxTickets } : {}),
+    },
     records: eligible,
-    ids: normalizeEntrants(eligible.map((r) => r.id)),
+    ids,
+    ...(ticketsField
+      ? {
+          entries: eligible.map((r, i) => ({ id: ids[i], tickets: r.tickets })),
+          totalTickets: eligible.reduce((sum, r) => sum + r.tickets, 0),
+          dropped,
+        }
+      : {}),
   };
+}
+
+/** Builds the ticket-weighting part of the spec from `commit`'s flags. */
+function ticketsFromFlags(flags) {
+  const maxTickets = intFlag(flags, 'max-tickets');
+  const field = flags['tickets-field'];
+  if (field === true || (field !== undefined && field.trim() === '')) die('--tickets-field needs a column name, e.g. --tickets-field tickets');
+  if (maxTickets !== undefined && !flags['tickets-field']) die('--max-tickets only applies with --tickets-field');
+  if (maxTickets !== undefined && maxTickets < 1) die('--max-tickets must be at least 1');
+  return { ticketsField: flags['tickets-field'], maxTickets };
 }
 
 /** Builds the eligibility spec from `commit`'s flags. */
@@ -595,9 +692,12 @@ function eligibilityFromFlags(flags) {
 
 function describeEligibility(spec) {
   const { mode, from, to } = spec.eligibility;
-  if (mode === 'rank-range') return `${spec.rankField} ${from}-${to}, ascending`;
-  if (mode === 'slice') return `positions ${from}-${to} of the file, in file order`;
-  return 'every entrant in the file, in file order';
+  let rows = 'every entrant in the file, in file order';
+  if (mode === 'rank-range') rows = `${spec.rankField} ${from}-${to}, ascending`;
+  if (mode === 'slice') rows = `positions ${from}-${to} of the file, in file order`;
+  if (!spec.ticketsField) return rows;
+  const cap = spec.maxTickets ? `, capped at ${spec.maxTickets}` : '';
+  return `${rows}; weighted by ${spec.ticketsField} (floored${cap})`;
 }
 
 function printPool(source) {
@@ -609,7 +709,8 @@ function printPool(source) {
       continue;
     }
     const label = r.rank !== null ? `${source.spec.rankField} ${r.rank}` : `#${r.position}`;
-    console.log(`      ${String(label).padEnd(14)} ${r.id}`);
+    const tickets = r.tickets !== undefined ? `  (${r.tickets} tickets)` : '';
+    console.log(`      ${String(label).padEnd(14)} ${r.id}${tickets}`);
   }
 }
 
@@ -669,17 +770,16 @@ async function askExplorers(pathSuffix, parse) {
   throw new Error(`no explorer answered.\n       ${failures.join('\n       ')}`);
 }
 
-// Web root of whichever explorer answered, for the human-readable links in the
-// ceremony pages. Every mirror in the list serves its browser UI at the API
-// base minus the trailing /api.
+// A custom --explorer may be API-only, so its browser links fall back to mempool.space.
 function explorerWebBase() {
-  return (preferredExplorer ?? EXPLORERS[0]).replace(/\/api\/?$/, '');
+  const base = preferredExplorer ?? EXPLORERS[0];
+  return DEFAULT_EXPLORERS.includes(base) ? base.replace(/\/api$/, '') : 'https://mempool.space';
 }
 
 async function getBitcoinTipHeight() {
   return askExplorers('/blocks/tip/height', (body) => {
-    const v = parseInt(body, 10);
-    if (!Number.isInteger(v)) throw new Error(`non-numeric tip height "${body.slice(0, 40)}"`);
+    const v = Number(body);
+    if (!/^\d+$/.test(body) || !Number.isSafeInteger(v)) throw new Error(`non-numeric tip height "${body.slice(0, 40)}"`);
     return v;
   });
 }
@@ -699,17 +799,34 @@ async function getBitcoinBlockHash(height) {
 
 
 
+function isWeighted(commitment) {
+  return commitment.weighting === 'tickets';
+}
+
+function drawFrom(commitment, beacon) {
+  return isWeighted(commitment)
+    ? pickWeightedWinners(commitment.entrants, commitment.n, beacon)
+    : pickWinners(commitment.entrants, commitment.n, beacon);
+}
+
 function blockLink(height, hash) {
   return '[`' + hash + '`](' + explorerWebBase() + '/block/' + hash + ')  (height ' + height + ')';
 }
 
 function entrantTable(source) {
-  const md = [];
   const ranked = source.records.some((r) => r.rank !== null);
-  md.push(ranked ? '| # | ' + source.spec.rankField + ' | Entrant |' : '| # | Entrant |');
-  md.push(ranked ? '|---:|---:|---|' : '|---:|---|');
+  const weighted = !!source.spec.ticketsField;
+  const head = ['#', ...(ranked ? [source.spec.rankField] : []), 'Entrant', ...(weighted ? ['Tickets', 'Ticket numbers'] : [])];
+  const align = ['---:', ...(ranked ? ['---:'] : []), '---', ...(weighted ? ['---:', '---'] : [])];
+  const md = ['| ' + head.join(' | ') + ' |', '|' + align.join('|') + '|'];
+  let next = 1;
   source.records.forEach((r, i) => {
-    md.push(ranked ? '| ' + (i + 1) + ' | ' + r.rank + ' | ' + r.id + ' |' : '| ' + (i + 1) + ' | ' + r.id + ' |');
+    const cells = [i + 1, ...(ranked ? [r.rank] : []), r.id];
+    if (weighted) {
+      cells.push(r.tickets, next + '-' + (next + r.tickets - 1));
+      next += r.tickets;
+    }
+    md.push('| ' + cells.join(' | ') + ' |');
   });
   return md;
 }
@@ -720,6 +837,7 @@ function renderCommitmentMd(c, source) {
     c.target.blocks > 1
       ? 'Bitcoin blocks **' + c.target.height + '-' + last + '** (hashes combined)'
       : 'Bitcoin block **' + c.target.height + '**';
+  const weighted = isWeighted(c);
   const md = [];
   md.push('# Draw commitment');
   md.push('');
@@ -728,6 +846,7 @@ function renderCommitmentMd(c, source) {
   md.push('| | |');
   md.push('|---|---|');
   md.push('| Eligible pool | ' + c.entrantCount + ' entrants — ' + describeEligibility(source.spec) + ' |');
+  if (weighted) md.push('| Total tickets | ' + c.totalTickets + ' |');
   md.push('| Winners to draw | ' + c.n + ' |');
   md.push('| Commitment hash | `' + c.commitmentHex + '` |');
   md.push('| Randomness | ' + blocks + ' |');
@@ -744,8 +863,19 @@ function renderCommitmentMd(c, source) {
   md.push('');
   md.push('## Eligible entrants, in committed order');
   md.push('');
-  md.push('The commitment hash above is the SHA-256 of exactly these ' + c.entrantCount + ' identifiers, one per');
-  md.push('line, in this order (see `commitmentHash` in [select.js](../../select.js)).');
+  if (weighted) {
+    md.push('The commitment hash above is the SHA-256 of exactly these ' + c.entrantCount + ' lines, one per');
+    md.push('entrant, each `identifier<TAB>tickets`, in this order (see `weightedCommitmentHash` in');
+    md.push('[select.js](../../select.js)).');
+    md.push('');
+    md.push('Each ticket is one chance. A draw picks one ticket from the tickets still in the pool.');
+    md.push('When an entrant wins, all their tickets leave the pool, so nobody wins twice. The');
+    md.push('ticket numbers below are for the first draw; later draws renumber the remaining');
+    md.push('tickets in the same order.');
+  } else {
+    md.push('The commitment hash above is the SHA-256 of exactly these ' + c.entrantCount + ' identifiers, one per');
+    md.push('line, in this order (see `commitmentHash` in [select.js](../../select.js)).');
+  }
   md.push('');
   md.push(...entrantTable(source));
   md.push('');
@@ -765,11 +895,24 @@ function renderResultMd(c, r) {
   const md = [];
   md.push('# Draw result');
   md.push('');
-  md.push('**' + r.n + ' winners, drawn from ' + r.entrantCount + ' eligible entrants.**');
-  md.push('');
-  md.push('| Draw order | Winner |');
-  md.push('|---:|---|');
-  r.winners.forEach((w, i) => md.push('| ' + (i + 1) + ' | **' + w + '** |'));
+  if (isWeighted(c)) {
+    md.push('**' + r.n + ' winners, drawn from ' + r.entrantCount + ' eligible entrants holding ' + c.totalTickets + ' tickets.**');
+    md.push('');
+    md.push('| Draw order | Winner | Their tickets | Winning ticket | Tickets in the pool |');
+    md.push('|---:|---|---:|---:|---:|');
+    r.draws.forEach((d, i) =>
+      md.push('| ' + (i + 1) + ' | **' + d.id + '** | ' + d.tickets + ' | ' + d.ticket + ' | ' + d.poolTickets + ' |')
+    );
+    md.push('');
+    md.push("Each draw picks one ticket from the tickets still in the pool, numbered in committed order.");
+    md.push("After a win, that entrant's tickets leave the pool before the next draw.");
+  } else {
+    md.push('**' + r.n + ' winners, drawn from ' + r.entrantCount + ' eligible entrants.**');
+    md.push('');
+    md.push('| Draw order | Winner |');
+    md.push('|---:|---|');
+    r.winners.forEach((w, i) => md.push('| ' + (i + 1) + ' | **' + w + '** |'));
+  }
   md.push('');
   md.push('## The inputs, all publicly checkable');
   md.push('');
@@ -912,8 +1055,9 @@ function writeDrawsIndex() {
     const outcome = r
       ? r.winners.map((w) => '**' + w + '**').join(', ') + ' — [result](' + where + 'RESULT.md)'
       : '_waiting for block ' + (c.target && c.target.height) + '_ — [commitment](' + where + 'COMMITMENT.md)';
+    const entrants = c.entrantCount + (isWeighted(c) ? ' (' + c.totalTickets + ' tickets)' : '');
     md.push(
-      '| [`' + relDir.split(path.sep).join('/') + '`](' + where + ') | ' + c.entrantCount + ' | ' + c.n + ' | ' +
+      '| [`' + relDir.split(path.sep).join('/') + '`](' + where + ') | ' + entrants + ' | ' + c.n + ' | ' +
         (c.target && c.target.height) + ' | ' + outcome + ' |'
     );
   }
@@ -939,12 +1083,17 @@ async function cmdCommit(flags) {
     idField: flags['id-field'],
     rankField: flags['rank-field'],
     eligibility: eligibilityFromFlags(flags),
+    ...ticketsFromFlags(flags),
   });
   const entrants = source.ids;
+  const weighted = !!source.spec.ticketsField;
 
   const n = intFlag(flags, 'n') ?? 3;
   if (n < 1) die('--n must be at least 1');
   if (n > entrants.length) die(`--n is ${n} but the eligible pool has only ${entrants.length} entrants`);
+  if (weighted && source.totalTickets > MAX_TOTAL_TICKETS) {
+    die(`the pool holds ${source.totalTickets} tickets, more than the supported ${MAX_TOTAL_TICKETS} -- lower --max-tickets`);
+  }
 
   const blocks = intFlag(flags, 'blocks') ?? 1;
   if (blocks < 1) die('--blocks must be at least 1');
@@ -995,7 +1144,8 @@ async function cmdCommit(flags) {
   const files = drawFiles(drawDir);
 
   const commitment = {
-    version: 1,
+    version: weighted ? 2 : 1,
+    ...(weighted ? { weighting: 'tickets' } : {}),
     algorithm: 'select.js (pin the exact commit of this repo when you publish)',
     createdAt: new Date().toISOString(),
     chain: 'bitcoin',
@@ -1003,7 +1153,8 @@ async function cmdCommit(flags) {
     tipHeightAtCommit: tip,
     n,
     entrantCount: entrants.length,
-    commitmentHex: commitmentHash(entrants),
+    ...(weighted ? { totalTickets: source.totalTickets } : {}),
+    commitmentHex: weighted ? weightedCommitmentHash(source.entries) : commitmentHash(entrants),
     // How the pool was derived from the uploaded file, so `verify` can replay it.
     source: {
       file: path.basename(entrantsFile), // the snapshot beside this commitment
@@ -1013,8 +1164,9 @@ async function cmdCommit(flags) {
       idField: source.spec.idField,
       rankField: source.spec.rankField,
       eligibility: source.spec.eligibility,
+      ...(weighted ? { ticketsField: source.spec.ticketsField, maxTickets: source.spec.maxTickets } : {}),
     },
-    entrants,
+    entrants: weighted ? source.entries : entrants,
   };
 
   // Snapshot the entrant list into the draw folder, then commit to it there. The
@@ -1031,6 +1183,10 @@ async function cmdCommit(flags) {
   if (source.spec.idField) console.log(`  Identifier field  ${source.spec.idField}`);
   console.log(`  Eligible pool     ${entrants.length} entrants -- ${describeEligibility(source.spec)}`);
   printPool(source);
+  if (weighted) {
+    console.log(`  Total tickets     ${source.totalTickets}`);
+    if (source.dropped) console.log(`  Left out          ${source.dropped} entrant(s) with no whole ticket`);
+  }
   console.log(`  Winners to draw   N = ${n}`);
   console.log(`  Commitment hash   ${commitment.commitmentHex}`);
   console.log(`  Chain             bitcoin`);
@@ -1066,8 +1222,9 @@ function loadCommitment(files) {
   if (!c.commitmentHex) die('commitment.json has no commitmentHex');
   if (!c.target || !Number.isInteger(c.target.height)) die('commitment.json has no target.height');
   if (!Number.isInteger(c.n)) die('commitment.json has no n');
+  if (c.weighting !== undefined && !isWeighted(c)) die(`commitment.json has an unknown weighting "${c.weighting}"`);
 
-  const recomputed = commitmentHash(c.entrants);
+  const recomputed = isWeighted(c) ? weightedCommitmentHash(c.entrants) : commitmentHash(c.entrants);
   if (recomputed !== c.commitmentHex) {
     die(
       'commitment.json is inconsistent -- the entrant list does not hash to the published commitment.\n' +
@@ -1075,6 +1232,10 @@ function loadCommitment(files) {
         `       recomputed: ${recomputed}\n` +
         '       The list was edited after the commitment was made.'
     );
+  }
+  if (isWeighted(c)) {
+    const sum = c.entrants.reduce((s, e) => s + e.tickets, 0);
+    if (c.totalTickets !== sum) die(`commitment.json says totalTickets is ${c.totalTickets}, but its entrants hold ${sum}`);
   }
   c.target.blocks = c.target.blocks ?? 1;
   return c;
@@ -1110,7 +1271,7 @@ async function resolveBeacon(commitment, flags) {
 
   const blockHashes = [];
   for (const h of heights) blockHashes.push(await getBitcoinBlockHash(h));
-  return { blockHashes, source: `mempool.space (tip ${tip})` };
+  return { blockHashes, source: `${preferredExplorer} (tip ${tip})` };
 }
 
 async function cmdDraw(flags) {
@@ -1121,7 +1282,7 @@ async function cmdDraw(flags) {
   const { blockHashes, source } = await resolveBeacon(commitment, flags);
   const beacon = blockHashes.length === 1 ? blockHashes[0] : combineBlockHashes(blockHashes);
 
-  const drawn = pickWinners(commitment.entrants, commitment.n, beacon);
+  const drawn = drawFrom(commitment, beacon);
   if (drawn.commitmentHex !== commitment.commitmentHex) die('internal inconsistency: commitment hash changed during the draw');
 
   const result = {
@@ -1136,6 +1297,7 @@ async function cmdDraw(flags) {
     beacon,
     seedHex: drawn.seedHex,
     winners: drawn.winners,
+    ...(drawn.draws ? { draws: drawn.draws } : {}),
   };
   writeJson(files.resultJson, result);
   fs.writeFileSync(files.resultMd, renderResultMd(commitment, result));
@@ -1154,7 +1316,13 @@ async function cmdDraw(flags) {
   console.log(`  Seed              ${result.seedHex}`);
   console.log('');
   console.log(`  Winners (${result.n}), in draw order:`);
-  result.winners.forEach((w, i) => console.log(`    ${i + 1}. ${w}`));
+  if (result.draws) {
+    result.draws.forEach((d, i) =>
+      console.log(`    ${i + 1}. ${d.id}  (ticket ${d.ticket} of ${d.poolTickets}; held ${d.tickets})`)
+    );
+  } else {
+    result.winners.forEach((w, i) => console.log(`    ${i + 1}. ${w}`));
+  }
   console.log('');
   const indexed = writeDrawsIndex();
   console.log(`  Wrote             ${rel(files.resultJson)}   (machine-checkable)`);
@@ -1289,8 +1457,11 @@ async function cmdVerify(flags) {
         idField: src.idField ?? undefined,
         rankField: src.rankField ?? undefined,
         eligibility: src.eligibility ?? { mode: 'all' },
+        ticketsField: src.ticketsField ?? undefined,
+        maxTickets: src.maxTickets ?? undefined,
       });
-      const same = JSON.stringify(replayed.ids) === JSON.stringify(commitment.entrants);
+      const replayedPool = isWeighted(commitment) ? replayed.entries : replayed.ids;
+      const same = JSON.stringify(replayedPool) === JSON.stringify(commitment.entrants);
 
       // The raw file hash is provenance, not the commitment. If the bytes moved
       // but the eligible pool still comes out identical -- a reformat, or an edit
@@ -1313,7 +1484,9 @@ async function cmdVerify(flags) {
 
       check(
         same,
-        'Eligible pool re-derives from the uploaded entrant file',
+        isWeighted(commitment)
+          ? 'Eligible pool and ticket counts re-derive from the uploaded entrant file'
+          : 'Eligible pool re-derives from the uploaded entrant file',
         same
           ? `${replayed.ids.length} entrants -- ${describeEligibility(replayed.spec)}`
           : `replaying ${src.file} gives ${replayed.ids.length} entrants that differ from the committed list`
@@ -1375,7 +1548,7 @@ async function cmdVerify(flags) {
   );
 
   // The math is honest: re-run the draw.
-  const redrawn = pickWinners(commitment.entrants, commitment.n, result.beacon);
+  const redrawn = drawFrom(commitment, result.beacon);
   check(
     redrawn.seedHex === result.seedHex,
     'Seed reproduces',
@@ -1387,6 +1560,16 @@ async function cmdVerify(flags) {
     'Winners reproduce',
     winnersMatch ? redrawn.winners.join(', ') : `recomputed [${redrawn.winners.join(', ')}], result says [${(result.winners || []).join(', ')}]`
   );
+  if (redrawn.draws) {
+    const drawsMatch = JSON.stringify(redrawn.draws) === JSON.stringify(result.draws);
+    check(
+      drawsMatch,
+      'Winning tickets and pool sizes reproduce',
+      drawsMatch
+        ? redrawn.draws.map((d) => `${d.ticket}/${d.poolTickets}`).join(', ')
+        : 'the per-draw ticket numbers in result.json do not match a fresh draw'
+    );
+  }
 
   console.log('PHASE 4 -- VERIFY');
   console.log('');
@@ -1511,6 +1694,66 @@ function cmdSelftest() {
     assert(combineBlockHashes([h1, h2]) !== combineBlockHashes([h2, h1]), 'combineBlockHashes ignores order');
   });
 
+  const ticketPool = pool.map((id, i) => ({ id, tickets: (i % 7) + 1 }));
+
+  t('ticket draw is deterministic across runs', () => {
+    const a = pickWeightedWinners(ticketPool, 5, block);
+    const b = pickWeightedWinners(ticketPool, 5, block);
+    assert(JSON.stringify(a) === JSON.stringify(b), 'two runs with identical inputs disagreed');
+  });
+
+  t('ticket commitment binds every ticket count', () => {
+    const changed = ticketPool.map((e, i) => (i === 5 ? { ...e, tickets: e.tickets + 1 } : e));
+    assert(weightedCommitmentHash(ticketPool) !== weightedCommitmentHash(changed), 'changing a ticket count kept the commitment');
+    assert(
+      weightedCommitmentHash([{ id: 'a', tickets: 2 }]) === sha256Hex('a\t2'),
+      'weightedCommitmentHash does not match SHA-256 of "a\\t2"'
+    );
+  });
+
+  t('ticket draw: one prize per entrant, drawn from the pool', () => {
+    for (let k = 0; k < 200; k++) {
+      const w = pickWeightedWinners(ticketPool, 10, sha256Hex(String(k))).winners;
+      assert(new Set(w).size === 10, `run ${k} produced a duplicate winner`);
+      for (const x of w) assert(pool.includes(x), `run ${k} produced ${x}, not in the pool`);
+    }
+    const all = pickWeightedWinners(ticketPool, ticketPool.length, block).winners;
+    assert([...all].sort().join() === [...pool].sort().join(), 'drawing every entrant was not a permutation of the pool');
+  });
+
+  t('ticket draw follows ticket counts (chi-square over 55000 single draws)', () => {
+    const weighted = Array.from({ length: 10 }, (_, i) => ({ id: `p${i}`, tickets: i + 1 }));
+    const counts = new Array(10).fill(0);
+    const trials = 55000;
+    for (let k = 0; k < trials; k++) {
+      counts[Number(pickWeightedWinners(weighted, 1, sha256Hex(`w${k}`)).winners[0].slice(1))]++;
+    }
+    const chi2 = counts.reduce((s, c, i) => {
+      const expected = (trials * (i + 1)) / 55;
+      return s + (c - expected) ** 2 / expected;
+    }, 0);
+    // 9 degrees of freedom: chi-square exceeds ~27.9 with probability 0.001.
+    assert(chi2 < 27.9, `chi-square ${chi2.toFixed(1)} over 9 df -- draws do not follow ticket counts`);
+  });
+
+  t('a 1-ticket entrant can still beat a 99-ticket entrant', () => {
+    const lopsided = [{ id: 'big', tickets: 99 }, { id: 'small', tickets: 1 }];
+    let small = 0;
+    for (let k = 0; k < 5000; k++) {
+      if (pickWeightedWinners(lopsided, 1, sha256Hex(`s${k}`)).winners[0] === 'small') small++;
+    }
+    assert(small > 0 && small < 150, `small won ${small} of 5000 draws, expected about 50`);
+  });
+
+  t('ticket draw rejects n > pool size, counts below 1 and delimiters in ids', () => {
+    let threw = 0;
+    try { pickWeightedWinners([{ id: 'a', tickets: 3 }], 2, block); } catch { threw++; }
+    try { pickWeightedWinners([{ id: 'a', tickets: 0 }], 1, block); } catch { threw++; }
+    try { pickWeightedWinners([{ id: 'a', tickets: 1.5 }], 1, block); } catch { threw++; }
+    try { weightedCommitmentHash([{ id: 'a\t2\nb', tickets: 3 }]); } catch { threw++; }
+    assert(threw === 4, 'an invalid ticket draw was allowed');
+  });
+
   console.log('SELFTEST');
   console.log('');
   for (const [ok, name, detail] of results) {
@@ -1544,6 +1787,11 @@ Usage: node select.js <command> [options]
                --id-field <key>      which field is the identifier
                                      (default: detected, then printed)
                --rank-field <key>    which field is the rank (default: detected)
+               --tickets-field <key> raffle-ticket draw: each entrant gets this
+                                     many chances (floored; 0 = left out), and a
+                                     winner's tickets leave the pool
+               --max-tickets <n>     optional cap on tickets per entrant
+                                     (only with --tickets-field; default: none)
                --n <count>           winners to draw                (default: 3)
                --ahead <blocks>      target = current tip + blocks (default: 20, ~3.3h)
                --height <height>     pin an exact target height instead of --ahead
@@ -1629,4 +1877,5 @@ if (require.main === module) {
 module.exports = {
   sha256Hex, normalizeEntrants, commitmentHash, deriveSeed,
   createPRNG, randomInt, selectWinners, pickWinners, combineBlockHashes,
+  weightedCommitmentHash, selectWeightedWinners, pickWeightedWinners,
 };
