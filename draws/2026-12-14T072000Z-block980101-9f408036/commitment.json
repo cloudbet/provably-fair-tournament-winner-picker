@@ -1,0 +1,1521 @@
+{
+  "version": 2,
+  "weighting": "tickets",
+  "algorithm": "select.js",
+  "createdAt": "2026-12-14T07:20:00.234Z",
+  "chain": "bitcoin",
+  "target": {
+    "height": 980101,
+    "blocks": 1
+  },
+  "tipHeightAtCommit": 980099,
+  "n": 5,
+  "entrantCount": 372,
+  "totalTickets": 61111,
+  "commitmentHex": "65e5207dda6f6d76987561f5c989ec78f575efa7feba85263142882b0135e625",
+  "source": {
+    "file": "entrants.csv",
+    "copiedFrom": "entrants.csv",
+    "format": "csv",
+    "sha256": "dd21847774777b0d17db0edd70e1b11977153098fe424a936cf03696a3447b26",
+    "idField": "player",
+    "rankField": null,
+    "eligibility": {
+      "mode": "all",
+      "from": null,
+      "to": null
+    },
+    "ticketsField": "tickets",
+    "maxTickets": null
+  },
+  "entrants": [
+    {
+      "id": "G***#321c19fc",
+      "tickets": 5137
+    },
+    {
+      "id": "jo***#3a6671f4",
+      "tickets": 4990
+    },
+    {
+      "id": "Se1***#767fe36c",
+      "tickets": 3587
+    },
+    {
+      "id": "inf***04#8c6e4565",
+      "tickets": 2041
+    },
+    {
+      "id": "nwk***#d81fea6a",
+      "tickets": 1826
+    },
+    {
+      "id": "Sir***rir#7b770e0c",
+      "tickets": 1814
+    },
+    {
+      "id": "jul***ucci#8a92bc5f",
+      "tickets": 1675
+    },
+    {
+      "id": "tki***#b4e722ce",
+      "tickets": 1103
+    },
+    {
+      "id": "Jih***vsky#3cb2b69e",
+      "tickets": 1049
+    },
+    {
+      "id": "Kan***2#784ef625",
+      "tickets": 1004
+    },
+    {
+      "id": "mej***happy#ce75acdb",
+      "tickets": 919
+    },
+    {
+      "id": "Coo***m#795cdd54",
+      "tickets": 911
+    },
+    {
+      "id": "gar***a#002573cc",
+      "tickets": 894
+    },
+    {
+      "id": "pat***iego96#64b770bf",
+      "tickets": 841
+    },
+    {
+      "id": "Reb***rkein#d8d1d967",
+      "tickets": 793
+    },
+    {
+      "id": "Sha***a00#52a3d855",
+      "tickets": 789
+    },
+    {
+      "id": "gar***650#767f1828",
+      "tickets": 764
+    },
+    {
+      "id": "J***#e48012fe",
+      "tickets": 733
+    },
+    {
+      "id": "hid***z08#de7fc2b8",
+      "tickets": 732
+    },
+    {
+      "id": "cre***pro#41aecad2",
+      "tickets": 694
+    },
+    {
+      "id": "biN***z#a4ee0e53",
+      "tickets": 694
+    },
+    {
+      "id": "lth***h#31fdb6ee",
+      "tickets": 633
+    },
+    {
+      "id": "Jso***#442def1a",
+      "tickets": 629
+    },
+    {
+      "id": "get***gpwned#938d084c",
+      "tickets": 607
+    },
+    {
+      "id": "Fra***stments#b030c18e",
+      "tickets": 581
+    },
+    {
+      "id": "Lil***006#a0ce5658",
+      "tickets": 543
+    },
+    {
+      "id": "han***r-record#5bf8574f",
+      "tickets": 542
+    },
+    {
+      "id": "cbe***r#fa4aef86",
+      "tickets": 538
+    },
+    {
+      "id": "bru***uai33#bab9d73e",
+      "tickets": 527
+    },
+    {
+      "id": "Faw***0h#13bad416",
+      "tickets": 521
+    },
+    {
+      "id": "Lar***ger#f5dffd7e",
+      "tickets": 488
+    },
+    {
+      "id": "Way***rain#f2bdcec0",
+      "tickets": 468
+    },
+    {
+      "id": "wse***r#c0c2403a",
+      "tickets": 465
+    },
+    {
+      "id": "luc***uy76#e6de7658",
+      "tickets": 459
+    },
+    {
+      "id": "Yeh***el2016#06909d23",
+      "tickets": 447
+    },
+    {
+      "id": "msz***#2f2c0c1a",
+      "tickets": 435
+    },
+    {
+      "id": "Zem***o#c5d77792",
+      "tickets": 420
+    },
+    {
+      "id": "Jad***5#e467376a",
+      "tickets": 411
+    },
+    {
+      "id": "Van***aivanov#ea8b929a",
+      "tickets": 402
+    },
+    {
+      "id": "Ibr***#49e583b2",
+      "tickets": 385
+    },
+    {
+      "id": "bdb***dk#3452b7be",
+      "tickets": 381
+    },
+    {
+      "id": "pro***ic-anger#4c741e91",
+      "tickets": 377
+    },
+    {
+      "id": "Min***gi67#30876210",
+      "tickets": 374
+    },
+    {
+      "id": "Gab***#6f8ee087",
+      "tickets": 371
+    },
+    {
+      "id": "ell***4#8f7e3956",
+      "tickets": 369
+    },
+    {
+      "id": "cra***anta#eae9b83e",
+      "tickets": 363
+    },
+    {
+      "id": "K***#da59a224",
+      "tickets": 362
+    },
+    {
+      "id": "And***Romania#166a1559",
+      "tickets": 354
+    },
+    {
+      "id": "imm***e-charge#6b0801b0",
+      "tickets": 352
+    },
+    {
+      "id": "Tom***ckNew#9c6a2b02",
+      "tickets": 342
+    },
+    {
+      "id": "tom***5#856eed7b",
+      "tickets": 324
+    },
+    {
+      "id": "SUP***EROMOM#7b4226e1",
+      "tickets": 321
+    },
+    {
+      "id": "THE***ERIANMANN#9b040a26",
+      "tickets": 320
+    },
+    {
+      "id": "har***b#05c0bf93",
+      "tickets": 306
+    },
+    {
+      "id": "fla***ss-kick#e88f4cd3",
+      "tickets": 301
+    },
+    {
+      "id": "Mor***#d6abe900",
+      "tickets": 289
+    },
+    {
+      "id": "Yoo***o5#a4c2aaf0",
+      "tickets": 287
+    },
+    {
+      "id": "Sam***o75#d089147b",
+      "tickets": 282
+    },
+    {
+      "id": "J**#1f15fcd5",
+      "tickets": 276
+    },
+    {
+      "id": "gle***l-play#485a7936",
+      "tickets": 267
+    },
+    {
+      "id": "reg***inspector#2143c3b8",
+      "tickets": 260
+    },
+    {
+      "id": "spo***-band#fcd093bc",
+      "tickets": 256
+    },
+    {
+      "id": "pea***ulwhale#005e27de",
+      "tickets": 247
+    },
+    {
+      "id": "Jie***#ed5d9646",
+      "tickets": 241
+    },
+    {
+      "id": "Eur***21#3593d611",
+      "tickets": 235
+    },
+    {
+      "id": "ray***15#3775cf62",
+      "tickets": 230
+    },
+    {
+      "id": "rea***ble-botto#b404e25f",
+      "tickets": 223
+    },
+    {
+      "id": "Ken***i#f47f581c",
+      "tickets": 209
+    },
+    {
+      "id": "vin***af#31ea992b",
+      "tickets": 197
+    },
+    {
+      "id": "Ami***r#b7d198d0",
+      "tickets": 197
+    },
+    {
+      "id": "Ble***777#65fa0c16",
+      "tickets": 196
+    },
+    {
+      "id": "ber***434#888e09bd",
+      "tickets": 187
+    },
+    {
+      "id": "asa***ni#4b890512",
+      "tickets": 185
+    },
+    {
+      "id": "ELE***D5S#2e5125fe",
+      "tickets": 183
+    },
+    {
+      "id": "Hap***rk#f39cfce2",
+      "tickets": 179
+    },
+    {
+      "id": "zyf***7#18b30654",
+      "tickets": 173
+    },
+    {
+      "id": "Luk***y#585a43a0",
+      "tickets": 170
+    },
+    {
+      "id": "yan***ng#34b676f0",
+      "tickets": 164
+    },
+    {
+      "id": "Joh***hallydepp#75bce351",
+      "tickets": 157
+    },
+    {
+      "id": "ami***216#e0a49f83",
+      "tickets": 157
+    },
+    {
+      "id": "spo***ss-stick#01d5e08c",
+      "tickets": 156
+    },
+    {
+      "id": "poo***ams#5f16f4e1",
+      "tickets": 155
+    },
+    {
+      "id": "chi***w#726f32a3",
+      "tickets": 149
+    },
+    {
+      "id": "t***#17fd3f94",
+      "tickets": 148
+    },
+    {
+      "id": "dre***ton#000d9986",
+      "tickets": 140
+    },
+    {
+      "id": "l***#0454a53c",
+      "tickets": 133
+    },
+    {
+      "id": "fse***ni77#8f40cb23",
+      "tickets": 128
+    },
+    {
+      "id": "Fra***eliojr#360a571c",
+      "tickets": 127
+    },
+    {
+      "id": "Bot***233#804fa78f",
+      "tickets": 122
+    },
+    {
+      "id": "mkh***oub#351f268b",
+      "tickets": 120
+    },
+    {
+      "id": "ski***ul-opposi#b0fdf555",
+      "tickets": 117
+    },
+    {
+      "id": "Opt***stically#97f9e114",
+      "tickets": 114
+    },
+    {
+      "id": "Zag***69#0f8ebf26",
+      "tickets": 114
+    },
+    {
+      "id": "Has***oeli#5c76b699",
+      "tickets": 112
+    },
+    {
+      "id": "Gre***#bf95d012",
+      "tickets": 111
+    },
+    {
+      "id": "nu***#30bfa8e3",
+      "tickets": 106
+    },
+    {
+      "id": "AD1***#c9736acd",
+      "tickets": 106
+    },
+    {
+      "id": "cry***niac#278165a8",
+      "tickets": 102
+    },
+    {
+      "id": "Geo***3981#2db307a4",
+      "tickets": 101
+    },
+    {
+      "id": "Kin***OSEF#28685231",
+      "tickets": 101
+    },
+    {
+      "id": "Kil***-Moon#37face84",
+      "tickets": 99
+    },
+    {
+      "id": "And***78#4519bfa1",
+      "tickets": 98
+    },
+    {
+      "id": "pro***nd-game#9a892662",
+      "tickets": 96
+    },
+    {
+      "id": "Ksl***lhsh#32393a01",
+      "tickets": 89
+    },
+    {
+      "id": "tem***win#4822e1b0",
+      "tickets": 87
+    },
+    {
+      "id": "ada***ble-coura#4a025db4",
+      "tickets": 87
+    },
+    {
+      "id": "abo***83#9a9aff84",
+      "tickets": 86
+    },
+    {
+      "id": "sta***-process#6dd46bae",
+      "tickets": 85
+    },
+    {
+      "id": "mar***1122#4d200a4f",
+      "tickets": 82
+    },
+    {
+      "id": "hal***ed-income#5ea086e6",
+      "tickets": 82
+    },
+    {
+      "id": "Ryg***121#91b0184f",
+      "tickets": 81
+    },
+    {
+      "id": "Jul***123#a3211d6b",
+      "tickets": 80
+    },
+    {
+      "id": "Che***#59db0b30",
+      "tickets": 79
+    },
+    {
+      "id": "Pie***skj#c25b15a1",
+      "tickets": 78
+    },
+    {
+      "id": "Yak***77#04e8a6b4",
+      "tickets": 78
+    },
+    {
+      "id": "Drs***ak#4f0e70c3",
+      "tickets": 76
+    },
+    {
+      "id": "Od2***#09f7e47b",
+      "tickets": 75
+    },
+    {
+      "id": "Gaf***#1c983d50",
+      "tickets": 73
+    },
+    {
+      "id": "Jay***#5196ae37",
+      "tickets": 73
+    },
+    {
+      "id": "oia***#3a1fc9ee",
+      "tickets": 68
+    },
+    {
+      "id": "sig***oss#457b8d87",
+      "tickets": 67
+    },
+    {
+      "id": "Ell***en#b6454b3e",
+      "tickets": 67
+    },
+    {
+      "id": "daz***ng-pack#7a88fd3b",
+      "tickets": 66
+    },
+    {
+      "id": "Din***n#91852ee7",
+      "tickets": 63
+    },
+    {
+      "id": "bea***ful-sir#e6cfb479",
+      "tickets": 63
+    },
+    {
+      "id": "jon***2251#85c7ee24",
+      "tickets": 62
+    },
+    {
+      "id": "Sto***normi#09bce928",
+      "tickets": 61
+    },
+    {
+      "id": "tic***sh#a6e1a29b",
+      "tickets": 61
+    },
+    {
+      "id": "Zee***Kay#23b16540",
+      "tickets": 61
+    },
+    {
+      "id": "Sab***n#37598b86",
+      "tickets": 60
+    },
+    {
+      "id": "And***#7b000f3e",
+      "tickets": 60
+    },
+    {
+      "id": "gre***cabinet#0bf5b12d",
+      "tickets": 57
+    },
+    {
+      "id": "set***es#00221acf",
+      "tickets": 56
+    },
+    {
+      "id": "Pyy***#7edf9148",
+      "tickets": 56
+    },
+    {
+      "id": "sam***552#68a219a9",
+      "tickets": 56
+    },
+    {
+      "id": "gla***tory#eccdee93",
+      "tickets": 55
+    },
+    {
+      "id": "sil***-effectiv#bcf4fa29",
+      "tickets": 55
+    },
+    {
+      "id": "kha***sa#1c9814e3",
+      "tickets": 54
+    },
+    {
+      "id": "Jk2***#813d6867",
+      "tickets": 52
+    },
+    {
+      "id": "Lum***er#e8579799",
+      "tickets": 51
+    },
+    {
+      "id": "Log***ev#50b3d155",
+      "tickets": 51
+    },
+    {
+      "id": "Jer***o#3c18d1d4",
+      "tickets": 50
+    },
+    {
+      "id": "rin***8#73add798",
+      "tickets": 49
+    },
+    {
+      "id": "Sni***Panda#eb5b3ac3",
+      "tickets": 49
+    },
+    {
+      "id": "avi***id#54e5b9c6",
+      "tickets": 48
+    },
+    {
+      "id": "Nia***#373e7c14",
+      "tickets": 47
+    },
+    {
+      "id": "ktd***1#a9bfabed",
+      "tickets": 47
+    },
+    {
+      "id": "moh***7#8a202063",
+      "tickets": 46
+    },
+    {
+      "id": "sak***l#310a4cd2",
+      "tickets": 45
+    },
+    {
+      "id": "jol***priest#2d499299",
+      "tickets": 43
+    },
+    {
+      "id": "ACS***ER#daa606aa",
+      "tickets": 41
+    },
+    {
+      "id": "Jen***ou222#aeca4c3c",
+      "tickets": 39
+    },
+    {
+      "id": "Pak***niak#1f147e72",
+      "tickets": 36
+    },
+    {
+      "id": "Sai***eiyaaa#e162e3f6",
+      "tickets": 36
+    },
+    {
+      "id": "Mar***ka#74808f39",
+      "tickets": 34
+    },
+    {
+      "id": "Cal***Or2#94dd3b16",
+      "tickets": 34
+    },
+    {
+      "id": "Mon***raodb#e17f7ad7",
+      "tickets": 33
+    },
+    {
+      "id": "vil***2#27411981",
+      "tickets": 32
+    },
+    {
+      "id": "chu***gorilla#40d28a80",
+      "tickets": 32
+    },
+    {
+      "id": "Lou***131#7b70812b",
+      "tickets": 32
+    },
+    {
+      "id": "ja***#8dc53308",
+      "tickets": 31
+    },
+    {
+      "id": "Bes***01#fc6096e8",
+      "tickets": 31
+    },
+    {
+      "id": "T***#ab8e348b",
+      "tickets": 28
+    },
+    {
+      "id": "Gat***s76#594e5dd5",
+      "tickets": 28
+    },
+    {
+      "id": "Fat***nicz#3224ae01",
+      "tickets": 28
+    },
+    {
+      "id": "Jan***zz#945d096d",
+      "tickets": 27
+    },
+    {
+      "id": "Moo***#d16856fe",
+      "tickets": 27
+    },
+    {
+      "id": "win***ou26#c9957457",
+      "tickets": 26
+    },
+    {
+      "id": "cha***h0#83349003",
+      "tickets": 25
+    },
+    {
+      "id": "bes***usiness#203f6bff",
+      "tickets": 25
+    },
+    {
+      "id": "Spa***las1604#607a31d1",
+      "tickets": 24
+    },
+    {
+      "id": "fai***eception#26191dbc",
+      "tickets": 24
+    },
+    {
+      "id": "coo***t-steal#7f68caf9",
+      "tickets": 23
+    },
+    {
+      "id": "Ray***d818#7acfcac5",
+      "tickets": 23
+    },
+    {
+      "id": "Wil***heFox#3255d0ed",
+      "tickets": 23
+    },
+    {
+      "id": "noi***ess-draft#c2dd58e9",
+      "tickets": 23
+    },
+    {
+      "id": "Hus***#94deca49",
+      "tickets": 22
+    },
+    {
+      "id": "Sli***pins22#c95be56f",
+      "tickets": 22
+    },
+    {
+      "id": "Ste***f#9f1e60f7",
+      "tickets": 22
+    },
+    {
+      "id": "sik***usz777#8a86f8ae",
+      "tickets": 22
+    },
+    {
+      "id": "man***anuel48#247dadee",
+      "tickets": 22
+    },
+    {
+      "id": "Jay***3#85a3f5c8",
+      "tickets": 22
+    },
+    {
+      "id": "cse***#625be9ce",
+      "tickets": 22
+    },
+    {
+      "id": "But***fly5150#4bb5c34e",
+      "tickets": 22
+    },
+    {
+      "id": "Eg***#6268ff20",
+      "tickets": 21
+    },
+    {
+      "id": "sta***st3r#cb409006",
+      "tickets": 21
+    },
+    {
+      "id": "reg***outside#164a5dc6",
+      "tickets": 21
+    },
+    {
+      "id": "kiz***2#24baab4c",
+      "tickets": 20
+    },
+    {
+      "id": "gui***81#92123e5c",
+      "tickets": 20
+    },
+    {
+      "id": "Raw***1988#2e7183b2",
+      "tickets": 20
+    },
+    {
+      "id": "sta***st78#514fd362",
+      "tickets": 19
+    },
+    {
+      "id": "Jop***#e3f18067",
+      "tickets": 19
+    },
+    {
+      "id": "pro***nd-dress#221606ac",
+      "tickets": 19
+    },
+    {
+      "id": "eas***ing-ladde#c65abbf2",
+      "tickets": 19
+    },
+    {
+      "id": "wis***i#28dd9586",
+      "tickets": 18
+    },
+    {
+      "id": "arl***bogdani#b60660cd",
+      "tickets": 18
+    },
+    {
+      "id": "Shr***er#5e2dc4e6",
+      "tickets": 18
+    },
+    {
+      "id": "Nev***S#9b27aba6",
+      "tickets": 18
+    },
+    {
+      "id": "Vl***#c170f6db",
+      "tickets": 17
+    },
+    {
+      "id": "kp4***#a876b94b",
+      "tickets": 16
+    },
+    {
+      "id": "Vec***m#e4a1d53e",
+      "tickets": 16
+    },
+    {
+      "id": "Asl***77#b23ac416",
+      "tickets": 16
+    },
+    {
+      "id": "btr***#54d42a07",
+      "tickets": 15
+    },
+    {
+      "id": "Kas***#8714cd7c",
+      "tickets": 15
+    },
+    {
+      "id": "kef***ka#c20b985c",
+      "tickets": 15
+    },
+    {
+      "id": "Sha***na889090#e100617b",
+      "tickets": 15
+    },
+    {
+      "id": "bri***-raw#f9fa83cc",
+      "tickets": 14
+    },
+    {
+      "id": "520***8#1ca9c5dd",
+      "tickets": 14
+    },
+    {
+      "id": "Ti***#53e404b1",
+      "tickets": 14
+    },
+    {
+      "id": "dig***ldash#36be40b1",
+      "tickets": 14
+    },
+    {
+      "id": "Amt***rgpp#9048cd86",
+      "tickets": 14
+    },
+    {
+      "id": "Cil***#ee48cb41",
+      "tickets": 14
+    },
+    {
+      "id": "dd***#ddb85dea",
+      "tickets": 13
+    },
+    {
+      "id": "imp***ant-war#2399cab0",
+      "tickets": 13
+    },
+    {
+      "id": "Nan***#6c29ab8e",
+      "tickets": 13
+    },
+    {
+      "id": "Cat***u#5142f3af",
+      "tickets": 13
+    },
+    {
+      "id": "Mu***#90bf83aa",
+      "tickets": 13
+    },
+    {
+      "id": "Dan***acek1#05b8e0da",
+      "tickets": 12
+    },
+    {
+      "id": "nic***s79#a3caff9c",
+      "tickets": 12
+    },
+    {
+      "id": "ana***n888#f37e0948",
+      "tickets": 12
+    },
+    {
+      "id": "pac***#c0211c3e",
+      "tickets": 12
+    },
+    {
+      "id": "eft***20#6379cdc6",
+      "tickets": 12
+    },
+    {
+      "id": "hai***ol#38f14c37",
+      "tickets": 12
+    },
+    {
+      "id": "Dan***oll#f8fc1cda",
+      "tickets": 11
+    },
+    {
+      "id": "TNC***iator#5e50400f",
+      "tickets": 11
+    },
+    {
+      "id": "Mah***#40245efe",
+      "tickets": 11
+    },
+    {
+      "id": "cri***r-rise#201ceea7",
+      "tickets": 11
+    },
+    {
+      "id": "Jon***an5144#c7c0924c",
+      "tickets": 11
+    },
+    {
+      "id": "D***#ec3bf5ed",
+      "tickets": 11
+    },
+    {
+      "id": "Spr***brett#cb837bcd",
+      "tickets": 11
+    },
+    {
+      "id": "Mat***#c2373276",
+      "tickets": 11
+    },
+    {
+      "id": "Neo***#bca862d7",
+      "tickets": 11
+    },
+    {
+      "id": "Moh***#a2451a62",
+      "tickets": 11
+    },
+    {
+      "id": "par***unt-purch#43b127b9",
+      "tickets": 10
+    },
+    {
+      "id": "wtr***r#7f157ac6",
+      "tickets": 10
+    },
+    {
+      "id": "Mou***cho#1a3879f8",
+      "tickets": 10
+    },
+    {
+      "id": "noa***#517b1fdc",
+      "tickets": 10
+    },
+    {
+      "id": "Bab***hark#e6172148",
+      "tickets": 10
+    },
+    {
+      "id": "pro***ent-sir#a59c4f51",
+      "tickets": 10
+    },
+    {
+      "id": "lom***omma#5c9af8b3",
+      "tickets": 10
+    },
+    {
+      "id": "Vin***rtins#89aae53e",
+      "tickets": 9
+    },
+    {
+      "id": "Nas***6#44e6b2c1",
+      "tickets": 9
+    },
+    {
+      "id": "gif***-building#31f31462",
+      "tickets": 9
+    },
+    {
+      "id": "Ugu***llaaa#7e0c716b",
+      "tickets": 9
+    },
+    {
+      "id": "Jer***1211#0a81772f",
+      "tickets": 9
+    },
+    {
+      "id": "Mor***o10#3df70145",
+      "tickets": 8
+    },
+    {
+      "id": "Kah***#50b4a912",
+      "tickets": 8
+    },
+    {
+      "id": "amm***1#2bc89693",
+      "tickets": 8
+    },
+    {
+      "id": "Duc***norr#eeca1a2f",
+      "tickets": 8
+    },
+    {
+      "id": "ale***niel#42c78073",
+      "tickets": 8
+    },
+    {
+      "id": "thr***ing-summe#d63b4ec8",
+      "tickets": 8
+    },
+    {
+      "id": "min***#7818d757",
+      "tickets": 8
+    },
+    {
+      "id": "Har***47#4f41f4a0",
+      "tickets": 8
+    },
+    {
+      "id": "Dbo***eatz#049aa0cf",
+      "tickets": 8
+    },
+    {
+      "id": "v***#68c0d5c3",
+      "tickets": 7
+    },
+    {
+      "id": "Lir***#65f90823",
+      "tickets": 7
+    },
+    {
+      "id": "Tox***at109#6618fb0e",
+      "tickets": 7
+    },
+    {
+      "id": "log***irr#96811074",
+      "tickets": 7
+    },
+    {
+      "id": "BJD***#cd32cdc1",
+      "tickets": 6
+    },
+    {
+      "id": "Het***d900#920ff088",
+      "tickets": 6
+    },
+    {
+      "id": "coo***oday#3a7bc17a",
+      "tickets": 6
+    },
+    {
+      "id": "Inf***tyAW#cca4dad6",
+      "tickets": 6
+    },
+    {
+      "id": "spa***ing-cance#89abf573",
+      "tickets": 6
+    },
+    {
+      "id": "tep***ot#472555fb",
+      "tickets": 6
+    },
+    {
+      "id": "A***#910b11c5",
+      "tickets": 6
+    },
+    {
+      "id": "tou***#1ddeeb8d",
+      "tickets": 6
+    },
+    {
+      "id": "bet***-tourist#dfde4b5e",
+      "tickets": 6
+    },
+    {
+      "id": "DJG***OS#c54631b6",
+      "tickets": 6
+    },
+    {
+      "id": "uka***k#44689d1a",
+      "tickets": 6
+    },
+    {
+      "id": "Ja***#392abcc5",
+      "tickets": 6
+    },
+    {
+      "id": "Lab***#d61a9303",
+      "tickets": 5
+    },
+    {
+      "id": "Jaz***#ee76a733",
+      "tickets": 5
+    },
+    {
+      "id": "luc***ive-push#c977b15a",
+      "tickets": 5
+    },
+    {
+      "id": "Lit***tk#4e339617",
+      "tickets": 5
+    },
+    {
+      "id": "DaK***a911#d93599dc",
+      "tickets": 5
+    },
+    {
+      "id": "Kri***d357#f3fa1964",
+      "tickets": 5
+    },
+    {
+      "id": "Cla***yrush#6ae92e16",
+      "tickets": 5
+    },
+    {
+      "id": "Luc***nito#bec7c155",
+      "tickets": 5
+    },
+    {
+      "id": "Sto***uideBr#82bbc286",
+      "tickets": 5
+    },
+    {
+      "id": "Ca***#d65844c0",
+      "tickets": 5
+    },
+    {
+      "id": "Bul***g80#00bdd50c",
+      "tickets": 4
+    },
+    {
+      "id": "igo***to89#435cd83b",
+      "tickets": 4
+    },
+    {
+      "id": "glo***us-agency#962763eb",
+      "tickets": 4
+    },
+    {
+      "id": "flu***-register#e75df6bc",
+      "tickets": 4
+    },
+    {
+      "id": "Ato***rypto#876a49a6",
+      "tickets": 4
+    },
+    {
+      "id": "May***0712#f6bcf9da",
+      "tickets": 4
+    },
+    {
+      "id": "rig***birthday#400bcdc4",
+      "tickets": 4
+    },
+    {
+      "id": "Mos***0#229c578e",
+      "tickets": 4
+    },
+    {
+      "id": "Vla***86#47c955a2",
+      "tickets": 4
+    },
+    {
+      "id": "ren***d-bowl#965ac043",
+      "tickets": 4
+    },
+    {
+      "id": "fra***sco884#2f005bfe",
+      "tickets": 4
+    },
+    {
+      "id": "Dan***y#01c6b2fe",
+      "tickets": 3
+    },
+    {
+      "id": "son***0705#35d676dc",
+      "tickets": 3
+    },
+    {
+      "id": "Lou***nha#40898336",
+      "tickets": 3
+    },
+    {
+      "id": "imp***ial-media#9e91146b",
+      "tickets": 3
+    },
+    {
+      "id": "cau***y10#b798177b",
+      "tickets": 3
+    },
+    {
+      "id": "Tei***leil#07302992",
+      "tickets": 3
+    },
+    {
+      "id": "dar***rkdark#a410d503",
+      "tickets": 3
+    },
+    {
+      "id": "Joh***#053f47d6",
+      "tickets": 3
+    },
+    {
+      "id": "Sha***62#77a88be4",
+      "tickets": 3
+    },
+    {
+      "id": "ric***#0897ac17",
+      "tickets": 3
+    },
+    {
+      "id": "Hag***hebeast#6bc8d23f",
+      "tickets": 3
+    },
+    {
+      "id": "Al***#d6597c20",
+      "tickets": 3
+    },
+    {
+      "id": "imp***ant-hair#b170fb7d",
+      "tickets": 3
+    },
+    {
+      "id": "asi***ldaz#7a906d91",
+      "tickets": 3
+    },
+    {
+      "id": "n**#2cbd40a4",
+      "tickets": 3
+    },
+    {
+      "id": "yaz***orleone#6bd43195",
+      "tickets": 3
+    },
+    {
+      "id": "M**#2f567b4c",
+      "tickets": 2
+    },
+    {
+      "id": "faz***n#5d8af6b9",
+      "tickets": 2
+    },
+    {
+      "id": "sya***ljulian#a1f07621",
+      "tickets": 2
+    },
+    {
+      "id": "Gom***nho90#3f38138a",
+      "tickets": 2
+    },
+    {
+      "id": "Tim***#d6ab5591",
+      "tickets": 2
+    },
+    {
+      "id": "Eye***n#caabcae9",
+      "tickets": 2
+    },
+    {
+      "id": "pal***atz#904916ef",
+      "tickets": 2
+    },
+    {
+      "id": "Has***1122#48f0117e",
+      "tickets": 2
+    },
+    {
+      "id": "Big***k#0c70bf5d",
+      "tickets": 2
+    },
+    {
+      "id": "Sam***#ae14ffda",
+      "tickets": 2
+    },
+    {
+      "id": "Day***eparture#8564273c",
+      "tickets": 2
+    },
+    {
+      "id": "tal***ed-inflat#29012422",
+      "tickets": 2
+    },
+    {
+      "id": "Luc***ohelt#d025313e",
+      "tickets": 2
+    },
+    {
+      "id": "Big***bet#3e81b9d3",
+      "tickets": 2
+    },
+    {
+      "id": "e1d***el#a1400554",
+      "tickets": 2
+    },
+    {
+      "id": "Xma***4#89dded1b",
+      "tickets": 2
+    },
+    {
+      "id": "Ko***#25f8ff9a",
+      "tickets": 2
+    },
+    {
+      "id": "exa***ng-press#25a41ddd",
+      "tickets": 2
+    },
+    {
+      "id": "D4***#af763f3a",
+      "tickets": 2
+    },
+    {
+      "id": "Nas***3#3443c377",
+      "tickets": 2
+    },
+    {
+      "id": "luc***ice#c29ecbd5",
+      "tickets": 2
+    },
+    {
+      "id": "spi***ed-ruin#ce80d479",
+      "tickets": 2
+    },
+    {
+      "id": "Kis***#77416440",
+      "tickets": 1
+    },
+    {
+      "id": "par***ip569#21b159fc",
+      "tickets": 1
+    },
+    {
+      "id": "Con***st123#bd47c1e3",
+      "tickets": 1
+    },
+    {
+      "id": "Elr***a764#6c63e984",
+      "tickets": 1
+    },
+    {
+      "id": "Gui***123#272ec228",
+      "tickets": 1
+    },
+    {
+      "id": "Ano***777#6d2346b4",
+      "tickets": 1
+    },
+    {
+      "id": "Ash***lian#3e9d826d",
+      "tickets": 1
+    },
+    {
+      "id": "Fer***ani0310#d79a13e0",
+      "tickets": 1
+    },
+    {
+      "id": "Sea***777#d7ce4f86",
+      "tickets": 1
+    },
+    {
+      "id": "S2J***#16570206",
+      "tickets": 1
+    },
+    {
+      "id": "jac***#ab4c986d",
+      "tickets": 1
+    },
+    {
+      "id": "cor***t-mate#85dac31f",
+      "tickets": 1
+    },
+    {
+      "id": "elk***ades#6653de91",
+      "tickets": 1
+    },
+    {
+      "id": "Mrk***r#8e4a9e6a",
+      "tickets": 1
+    },
+    {
+      "id": "lov***1#4e79c726",
+      "tickets": 1
+    },
+    {
+      "id": "hud***#e105f6cb",
+      "tickets": 1
+    },
+    {
+      "id": "Vik***wamp88#4cc7569a",
+      "tickets": 1
+    },
+    {
+      "id": "Bk1***#4d280c0b",
+      "tickets": 1
+    },
+    {
+      "id": "par***es18#34abff5c",
+      "tickets": 1
+    },
+    {
+      "id": "luc***ael2#b617761b",
+      "tickets": 1
+    },
+    {
+      "id": "p***#2c49a6f3",
+      "tickets": 1
+    },
+    {
+      "id": "vin***s97#db379b8c",
+      "tickets": 1
+    },
+    {
+      "id": "spa***us-stuff#dcfc5ebb",
+      "tickets": 1
+    },
+    {
+      "id": "blu***ter123#5a2383cb",
+      "tickets": 1
+    },
+    {
+      "id": "Sta***806#700450d4",
+      "tickets": 1
+    },
+    {
+      "id": "arb***ax01#4155cb0a",
+      "tickets": 1
+    },
+    {
+      "id": "Joh***#a84b4c15",
+      "tickets": 1
+    },
+    {
+      "id": "y**#df332f25",
+      "tickets": 1
+    },
+    {
+      "id": "spe***8#6d98703a",
+      "tickets": 1
+    },
+    {
+      "id": "pay***kx#26c71a05",
+      "tickets": 1
+    },
+    {
+      "id": "leo***dorc1#cf1b7561",
+      "tickets": 1
+    },
+    {
+      "id": "sid***rth95#4d3b2cc4",
+      "tickets": 1
+    },
+    {
+      "id": "Bul***k17#cf4c8303",
+      "tickets": 1
+    },
+    {
+      "id": "luc***st-respon#bf256db8",
+      "tickets": 1
+    },
+    {
+      "id": "Vas***1#f8b898b0",
+      "tickets": 1
+    },
+    {
+      "id": "cok***#496a9b60",
+      "tickets": 1
+    },
+    {
+      "id": "pam***ndo#661375d0",
+      "tickets": 1
+    },
+    {
+      "id": "Rog***zz#f8304bff",
+      "tickets": 1
+    },
+    {
+      "id": "Tim***2016#7c6edc3c",
+      "tickets": 1
+    },
+    {
+      "id": "ups***e-screw#a0cebb94",
+      "tickets": 1
+    },
+    {
+      "id": "Ker***an666#7bed9226",
+      "tickets": 1
+    },
+    {
+      "id": "Leo***sson#0857d34e",
+      "tickets": 1
+    },
+    {
+      "id": "cbl***v#2b988345",
+      "tickets": 1
+    }
+  ]
+}
