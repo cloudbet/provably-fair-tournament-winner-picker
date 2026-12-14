@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "drawnAt": "2026-12-14T08:00:00.129Z",
+  "chain": "bitcoin",
+  "target": {
+    "height": 980101,
+    "blocks": 1
+  },
+  "commitmentHex": "65e5207dda6f6d76987561f5c989ec78f575efa7feba85263142882b0135e625",
+  "entrantCount": 372,
+  "n": 5,
+  "blockHashes": [
+    "00000000000000000000393fb0092adf3b6f0cf91095d179e4acf9d54ed3d4f8"
+  ],
+  "beacon": "00000000000000000000393fb0092adf3b6f0cf91095d179e4acf9d54ed3d4f8",
+  "seedHex": "f0d27897502c8682d2322746d1ad8e9ac32908d07cae2349928a3c3dee6d781c",
+  "winners": [
+    "cry***niac#278165a8",
+    "imm***e-charge#6b0801b0",
+    "wse***r#c0c2403a",
+    "bru***uai33#bab9d73e",
+    "jul***ucci#8a92bc5f"
+  ],
+  "draws": [
+    {
+      "id": "cry***niac#278165a8",
+      "tickets": 102,
+      "ticket": 55345,
+      "poolTickets": 61111
+    },
+    {
+      "id": "imm***e-charge#6b0801b0",
+      "tickets": 352,
+      "ticket": 45612,
+      "poolTickets": 61009
+    },
+    {
+      "id": "wse***r#c0c2403a",
+      "tickets": 465,
+      "ticket": 39343,
+      "poolTickets": 60657
+    },
+    {
+      "id": "bru***uai33#bab9d73e",
+      "tickets": 527,
+      "ticket": 37545,
+      "poolTickets": 60192
+    },
+    {
+      "id": "jul***ucci#8a92bc5f",
+      "tickets": 1675,
+      "ticket": 19493,
+      "poolTickets": 59665
+    }
+  ]
+}
